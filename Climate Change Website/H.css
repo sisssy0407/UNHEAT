@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: url('Loginimage.png') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+/* Main Container */
+.container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* LEFT PANEL */
+.left-panel {
+  flex: 1;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  gap: 20px;
+}
+
+.earth-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.earth {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: url('https://cdn.rawgit.com/ManzDev/cursos-assets/gh-pages/css3/earth-2.jpg') center/cover;
+  box-shadow:
+    0 0 30px rgba(255,255,255,0.15),
+    inset -15px -15px 30px rgba(0,0,0,0.6),
+    inset 5px 5px 20px rgba(0,0,0,0.4),
+    inset -60px -60px 40px rgba(0,0,0,0.5),
+    inset 30px 30px 60px rgba(0,0,0,0.45);
+  animation: movimiento 8s linear infinite;
+  position: relative;
+  z-index: 2;
+}
+
+.earth::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.25), transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes movimiento {
+  0% { background-position: 0 0; }
+  100% { background-position: 355px 0; }
+}
+
+.left-panel h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.left-panel p {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin: 0;
+  line-height: 1.5;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.4);
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  flex: 1;
+  padding: 50px 40px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right-panel h2 {
+  text-align: center;
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 16px 50px;
+  border: none;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(100, 180, 255, 0.5);
+}
+
+.input-wrapper .icon {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  color: #4a90e2;
+  font-size: 1.2rem;
+}
+
+.forgot a {
+  color: #a0d8ff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  float: right;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.btn {
+  width: 100%;
+  padding: 16px;
+  background: #0f3460;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 20px;
+}
+
+.btn:hover {
+  background: #16213e;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(15, 52, 96, 0.4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    max-width: 400px;
+  }
+  .left-panel, .right-panel {
+    padding: 30px 25px;
+  }
+  .earth-container {
+    width: 160px;
+    height: 160px;
+  }
+  .left-panel h2 { font-size: 1.2rem; }
+  .left-panel p { font-size: 0.9rem; }
+  .right-panel h2 { font-size: 1.3rem; }
+}
